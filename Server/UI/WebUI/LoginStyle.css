@@ -1,0 +1,5 @@
+/* LoginStyle.css
+The green button look for the login page only.
+The big Requests CSS stays away from visitors who are not logged in. */
+.BtnGreen { background: transparent; border: 1px solid #2ecc71; color: #2ecc71; padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500; }
+.BtnGreen:hover { background: rgba(46,204,113,0.12); }

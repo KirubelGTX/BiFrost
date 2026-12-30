@@ -1,0 +1,18 @@
+/* WebPageStyle.css
+Base look of the web page: body, top bar, login box, inputs.
+WebPage.js glues it in at {{WebPageStyle}}. */
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: #0f1115; color: #e6e8ee; margin: 0; }
+.Top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #23262e; }
+.Title { font-size: 20px; font-weight: 600; letter-spacing: 0.5px; }
+.Title span { color: #2ecc71; }
+.Page { padding: 24px; max-width: 1400px; margin: 0 auto; }
+#LoginBox { max-width: 360px; margin: 80px auto; padding: 24px; border: 1px solid #23262e; border-radius: 12px; background: #161922; display: flex; flex-direction: column; gap: 10px; }
+#LoginBox h2 { margin: 0 0 4px; font-size: 16px; font-weight: 500; }
+input[type=password], input[type=text] {
+  background: #0f1115; border: 1px solid #2f333c; color: #e6e8ee; padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none;
+}
+input[type=password]:focus, input[type=text]:focus { border-color: #2ecc71; }
+#LoginMessage { color: #e67e22; font-size: 13px; min-height: 16px; }
+.ClientsUnder { margin-top: 28px; }
+.ClientsUnder h3 { font-size: 13px; font-weight: 500; color: #8a90a0; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 1px; }

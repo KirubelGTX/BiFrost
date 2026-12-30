@@ -1,0 +1,63 @@
+/* RequestsStyle.css
+Look of the room boxes, Room 1 and Room 2 maps, Requests panel, spot popup, right-click Move menu and On/Off switch.
+RequestsView.js reads it, WebPage.js glues it in at {{RequestsStyle}}. */
+.BtnGreen { background: transparent; border: 1px solid #2ecc71; color: #2ecc71; padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500; }
+.BtnGreen:hover { background: rgba(46,204,113,0.12); }
+.BtnPlain { background: #23262e; border: 1px solid #2f333c; color: #e6e8ee; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.BtnPlain:hover { border-color: #8a90a0; }
+.BtnDanger { background: transparent; border: 1px solid #e74c3c; color: #e74c3c; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.BtnDanger:hover { background: rgba(231,76,60,0.12); }
+button:disabled { opacity: 0.35; pointer-events: none; }
+.ReqBlocked { opacity: 0.35; cursor: not-allowed; }
+.ReqRow.ReqBlocked:hover { border-color: #23262e; }
+#ReqButton { position: relative; }
+.Badge { background: #2ecc71; color: #0f1115; font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 7px; margin-left: 8px; }
+.Map { display: grid; grid-template-columns: 120px 120px 64px 120px 120px 120px 84px; grid-auto-rows: 120px; column-gap: 8px; row-gap: 8px; overflow-x: auto; padding: 8px 0; }
+.Spot { border: 1px solid #2f333c; border-radius: 10px; padding: 8px; font-size: 11px; width: 110px; height: 104px; overflow: hidden; background: #161922; display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.Spot:hover { border-color: #4a5060; background: #1b1f2a; }
+.Tall { width: 74px; height: 104px; }
+.Wide { width: 133px; height: 70px; margin-left: 120px; }
+.Map2 { display: grid; grid-template-columns: 74px 64px 74px 74px 64px 74px; grid-auto-rows: 120px; column-gap: 8px; row-gap: 8px; overflow-x: auto; padding: 8px 0; }
+.Rooms { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 0; }
+.Room { width: 220px; height: 140px; border: 1px solid #2ecc71; border-radius: 12px; background: #161922; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 18px; font-weight: 600; cursor: pointer; }
+.Room:hover { background: #1b1f2a; }
+.RoomLocked { border-color: #2f333c; opacity: 0.4; cursor: not-allowed; }
+.RoomLocked:hover { background: #161922; }
+.SpotId { font-family: monospace; font-size: 10px; color: #6b7280; }
+.SpotName { font-size: 12px; font-weight: 600; color: #e6e8ee; word-break: break-word; }
+.SpotFree { border-style: dashed; color: #6b7280; }
+.SpotFree .SpotName { color: #4a5060; font-weight: 400; }
+.SpotOn { border-color: #2ecc71; box-shadow: 0 0 0 1px rgba(46,204,113,0.3) inset; }
+.SpotOn .SpotId { color: #2ecc71; }
+.SpotOff { border-color: #2f333c; opacity: 0.55; }
+.SpotHeld { border-color: #e67e22; border-style: dashed; color: #e67e22; }
+.Dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.DotOn { background: #2ecc71; }
+.DotOff { background: #6b7280; }
+.ClientRow { padding: 8px 12px; border: 1px solid #23262e; border-radius: 8px; margin: 6px 0; font-size: 13px; }
+.ClientOn { border-color: #2ecc71; }
+.ClientOff { opacity: 0.55; }
+.Small { color: #6b7280; font-size: 13px; padding: 6px 0; }
+.Note { color: #e67e22; margin: 6px 0; font-size: 13px; }
+.Panel { position: fixed; top: 0; right: 0; width: 360px; max-width: 100%; height: 100%; background: #131620; border-left: 1px solid #23262e; padding: 20px; overflow-y: auto; transform: translateX(100%); transition: transform 0.25s; z-index: 10; }
+.Panel.Open { transform: translateX(0); }
+.Panel h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.Panel .Close { position: absolute; top: 14px; right: 16px; cursor: pointer; color: #8a90a0; font-size: 20px; line-height: 1; }
+.Panel .Close:hover { color: #e6e8ee; }
+.ReqRow { padding: 10px 12px; border: 1px solid #23262e; border-radius: 8px; margin: 6px 0; cursor: pointer; font-size: 14px; }
+.ReqRow:hover { border-color: #2ecc71; }
+.CtxMenu { position: fixed; background: #23262e; border: 1px solid #2f333c; border-radius: 8px; padding: 4px; z-index: 25; }
+.CtxItem { padding: 6px 16px; font-size: 13px; color: #e6e8ee; border-radius: 6px; cursor: pointer; }
+.CtxItem:hover { background: #2f333c; }
+.Tooltip { position: fixed; background: #23262e; color: #e6e8ee; padding: 6px 10px; border-radius: 6px; font-size: 12px; pointer-events: none; z-index: 20; border: 1px solid #2f333c; }
+.Modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 30; }
+.ModalBox { background: #161922; border: 1px solid #23262e; border-radius: 12px; padding: 20px; width: 340px; display: flex; flex-direction: column; gap: 10px; }
+.ModalBox h3 { margin: 0; font-size: 15px; }
+.SwitchRow { display: flex; align-items: center; gap: 10px; }
+.Switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+.Switch input { opacity: 0; width: 0; height: 0; }
+.Slider { position: absolute; inset: 0; background: #2f333c; border-radius: 26px; cursor: pointer; transition: background 0.2s; }
+.Slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #e6e8ee; border-radius: 50%; transition: transform 0.2s; }
+.Switch input:checked + .Slider { background: #2ecc71; }
+.Switch input:checked + .Slider::before { transform: translateX(20px); }
+.Switch input:disabled + .Slider { opacity: 0.35; cursor: not-allowed; }

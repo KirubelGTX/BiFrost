@@ -1,0 +1,4 @@
+# .gitignore: tells git to skip build output, tester files and update packages
+/build/
+/tester/
+/update/

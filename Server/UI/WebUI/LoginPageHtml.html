@@ -1,0 +1,31 @@
+<!-- LoginPageHtml.html
+The login page, the only page sent before login.
+Markers in double curly braces are swapped by LoginPage.js at Server start. -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiFrost Server</title>
+<style>
+{{WebPageStyle}}
+{{LoginStyle}}
+</style>
+</head>
+<body>
+<div class="Top">
+  <div class="Title">BiFrost <span>Server</span></div>
+</div>
+<div class="Page">
+  <div id="LoginBox">
+    <h2>Admin login</h2>
+    <input id="Password" type="password" placeholder="Admin password">
+    <button class="BtnGreen" onclick="Login()">Login</button>
+    <div id="LoginMessage"></div>
+  </div>
+</div>
+<script>
+{{LoginScript}}
+</script>
+</body>
+</html>
